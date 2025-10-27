@@ -1,0 +1,35 @@
+[project]
+name = "kensakun"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sobamchan", email = "oh.sore.sore.soutarou@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.3.0",
+    "numpy>=2.3.4",
+    "scipy>=1.16.2",
+    "sentence-transformers>=5.1.2",
+]
+
+[project.scripts]
+kensakun = "kensakun:cli.cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "ipython>=9.6.0",
+    "isort>=7.0.0",
+    "mypy>=1.18.2",
+    "neovim>=0.3.1",
+    "pip>=25.2",
+    "pynvim>=0.6.0",
+    "pyright>=1.1.406",
+    "ruff>=0.14.1",
+    "ruff-lsp>=0.0.62",
+]
