@@ -23,6 +23,6 @@ docs = ["Mannheim is amazing.", "Earth is flat."]
 engine.add_documents(docs)
 
 query = "Tell me about Mannheim."
-out = engine.search(query)
-# -> ['Mannheim is amazing.', 'Earth is flat.']
+retrieved_docs, retrieved_indexes = engine.search(query)
+# -> ['Mannheim is amazing.', 'Earth is flat.'], [0, 1]
 ```

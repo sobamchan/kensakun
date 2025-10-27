@@ -25,10 +25,9 @@ class Engine:
             self.document_embeddings = np.concatenate((self.document_embeddings, embs))
         self.documents += documents
 
-    def search(self, query: str) -> list[str]:
+    def search(self, query: str) -> tuple[list[str], list[int]]:
         emb = self.encoder.encode([query], is_query=True)
         sims = cos_sim(emb, self.document_embeddings).numpy().squeeze(0)
-        sorted_docs = np.array(self.documents)[
-            sims.squeeze().argsort()[::-1][: self.top_n]
-        ].tolist()
-        return sorted_docs
+        indexes = sims.squeeze().argsort()[::-1][: self.top_n]
+        sorted_docs = np.array(self.documents)[indexes].tolist()
+        return sorted_docs, indexes.tolist()
